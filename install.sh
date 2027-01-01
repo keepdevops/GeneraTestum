@@ -4,7 +4,6 @@ set -euo pipefail
 
 REPO="keepdevops/GeneraTestum"
 API="https://api.github.com/repos/${REPO}"
-PIP_ARGS=${PIP_ARGS:-"--user"}
 
 need_cmd() {
   if ! command -v "$1" >/dev/null 2>&1; then
@@ -19,6 +18,15 @@ need_cmd python3
 if ! python3 -m pip --version >/dev/null 2>&1; then
   echo "error: python3 -m pip is required" >&2
   exit 1
+fi
+
+# Default to --user outside a virtualenv; inside a venv, install into the env.
+if [[ -z "${PIP_ARGS+x}" ]]; then
+  if [[ -n "${VIRTUAL_ENV:-}" ]]; then
+    PIP_ARGS=""
+  else
+    PIP_ARGS="--user"
+  fi
 fi
 
 tmpdir=$(mktemp -d)

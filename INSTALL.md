@@ -18,7 +18,7 @@ GeneraTestum ships as a Python wheel on [GitHub Releases](https://github.com/kee
 curl -fsSL https://raw.githubusercontent.com/keepdevops/GeneraTestum/main/install.sh | bash
 ```
 
-The script downloads the latest `.whl` asset from this repository's Releases and runs `python3 -m pip install --user` on it. Pass `PIP_ARGS` to change pip flags, for example:
+The script downloads the latest `.whl` asset from this repository's Releases and installs it with `python3 -m pip`. Outside a virtualenv it defaults to `--user`; inside a virtualenv it installs into the active env. Override flags with `PIP_ARGS`, for example:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/keepdevops/GeneraTestum/main/install.sh | PIP_ARGS='--upgrade' bash
