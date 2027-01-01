@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeneraTestum — pytest-gen test scaffolds for Python and Java</title>
+  <meta name="description" content="GeneraTestum (pytest_gen / pytest-gen) generates pytest and JUnit 5-oriented test scaffolds from Python and Java source, with an optional Panel GUI and AI assistant.">
+  <meta name="author" content="Bret Kuhne, Coficube LLC">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;550;650;700&family=IBM+Plex+Mono:wght@500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="GeneraTestum home">
+        <span class="brand-mark" aria-hidden="true">GT</span>
+        GeneraTestum
+      </a>
+      <nav class="nav" aria-label="Page">
+        <a href="#demo">Demo</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#quickstart">Quick start</a>
+        <a href="https://github.com/keepdevops/GeneraTestum">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-plane" aria-hidden="true">
+        <div class="hero-glyph"></div>
+      </div>
+      <div class="wrap hero-inner">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">GT</span>
+          <span>GeneraTestum</span>
+        </div>
+        <h1>Generate test scaffolds from Python and Java source.</h1>
+        <p class="lede">
+          The <code>pytest_gen</code> package and <code>pytest-gen</code> CLI analyze modules and classes,
+          then write pytest or JUnit&nbsp;5-oriented test files. Optional Panel GUI and AI guidance
+          (OpenAI, Anthropic, or Ollama) sit on top of the same generator core.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#quickstart">Quick start</a>
+          <a class="btn btn-ghost" href="https://github.com/keepdevops/GeneraTestum">View on GitHub</a>
+        </div>
+        <p class="owner-line">By <strong>Bret Kuhne, Coficube LLC</strong> · Apache-2.0</p>
+      </div>
+    </section>
+
+    
+    <section class="section" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <p class="kicker">Demo</p>
+        <h2 id="demo-title">See it in action.</h2>
+        <p class="section-lead">A short narrated walkthrough of GeneraTestum.</p>
+        <figure class="demo-figure">
+          <video controls playsinline preload="metadata" poster="assets/demo-poster.jpg" width="1280" height="720">
+            <source src="assets/demo.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+          <figcaption>The GeneraTestum web GUI loads example_calculator.py and generates seven pytest tests on screen.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <p class="kicker">Key features</p>
+        <h2>Claims that match the repository.</h2>
+        <p class="section-lead">
+          Every item below maps to code in this repo—language plugins, generator core, Panel GUI modules,
+          and AI providers. Python output is configurable pytest scaffolds; Java output is JUnit-style tests.
+        </p>
+        <ul class="feature-list">
+          <li>
+            <span class="mark" aria-hidden="true"></span>
+            <div>
+              <h3>Python → pytest scaffolds</h3>
+              <p>
+                AST analysis of <code>.py</code> files produces <code>test_&lt;module&gt;.py</code> files.
+                Each function or method gets a test that calls it with sample inputs, with fixtures,
+                parametrized cases, and dependency patches set by <code>GeneratorConfig</code>.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="mark" aria-hidden="true"></span>
+            <div>
+              <h3>Java → JUnit 5-oriented tests</h3>
+              <p>
+                <code>.java</code> sources are parsed with <code>javalang</code>. Generated tests use JUnit&nbsp;5
+                annotations and AssertJ-style assertions (for example <code>TestCalculator.java</code>).
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="mark" aria-hidden="true"></span>
+            <div>
+              <h3>Panel app plugin</h3>
+              <p>
+                A built-in language plugin recognizes Panel apps (Python files importing Panel widgets/layouts)
+                and generates Panel-specific pytest scaffolds for widgets, callbacks, and layouts
+                (for example <code>test_&lt;app&gt;_panel.py</code>).
+                The interactive UI itself is a Panel app (<code>pytest-gen gui</code>), depending on
+                <code>panel</code>, <code>param</code>, <code>bokeh</code>, and <code>pandas</code>.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="mark" aria-hidden="true"></span>
+            <div>
+              <h3>API framework detection</h3>
+              <p>
+                Detector indicators cover Flask, FastAPI, Django, and Tornado routes/views. Flask and FastAPI
+                tests import your app and run against <code>app.test_client()</code> or <code>TestClient(app)</code>.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="mark" aria-hidden="true"></span>
+            <div>
+              <h3>AI assistant (optional)</h3>
+              <p>
+                <code>pytest_gen/ai_providers.py</code> implements OpenAI and Anthropic client libraries,
+                plus local Ollama over HTTP. Configure with env vars such as <code>OPENAI_API_KEY</code>,
+                <code>ANTHROPIC_API_KEY</code>, <code>PYTEST_GEN_AI_PROVIDER</code>, and <code>PYTEST_GEN_AI_MODEL</code>
+                (see README—no secret values required on this page).
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="mark" aria-hidden="true"></span>
+            <div>
+              <h3>CLI and library entry points</h3>
+              <p>
+                Setuptools entry point <code>pytest-gen=pytest_gen.main:cli</code> registers commands including
+                <code>generate</code>, <code>gui</code>, <code>ask</code>, and <code>suggest</code>.
+                The library exports <code>generate_tests</code>, <code>GeneratorCore</code>,
+                <code>GeneratorConfig</code>, <code>launch_gui</code>, and <code>AIAssistant</code>.
+              </p>
+            </div>
+          </li>
+        </ul>
+        <div class="lang-row" aria-label="Supported languages">
+          <span>Python / pytest</span>
+          <span>Java / JUnit 5</span>
+          <span>Panel apps</span>
+          <span>Flask · FastAPI · Django · Tornado</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how">
+      <div class="wrap">
+        <p class="kicker">How it works</p>
+        <h2>Analyze source → build tests → write files.</h2>
+        <p class="section-lead">
+          <code>GeneratorCore</code> routes a file or directory through the language plugin registry,
+          then writes test files into the configured output directory (default <code>tests/</code>).
+        </p>
+        <ol class="steps">
+          <li>
+            <h3>Point at source</h3>
+            <p>
+              Pass a <code>.py</code> or <code>.java</code> file path. Directory input walks only
+              <code>.py</code> files (skipping names that start with <code>test_</code>), so Java sources
+              must be passed individually. Mock level, coverage, fixtures, parametrize,
+              <code>mock_dependencies</code>, and <code>api_frameworks</code> on
+              <code>GeneratorConfig</code> control patches, coverage cases, fixtures, parametrization, and
+              which frameworks use API generation; the 200-line
+              split limit still applies to file packing.
+            </p>
+          </li>
+          <li>
+            <h3>Analyze and generate</h3>
+            <p>
+              Analyzers extract functions, classes, methods, or endpoints. Builders emit pytest or Java
+              test content. API detectors look for Flask / FastAPI / Django / Tornado patterns.
+            </p>
+          </li>
+          <li>
+            <h3>Optional GUI or AI</h3>
+            <p>
+              Launch the Panel GUI for file selection, config widgets, preview, and AI chat.
+              Or use <code>ask</code> / <code>suggest</code> once an AI provider and API key env vars are set.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="quickstart">
+      <div class="wrap">
+        <p class="kicker">Quick start</p>
+        <h2>Install, generate, optionally open the GUI.</h2>
+        <p class="section-lead">
+          Requires Python 3.8+. Install the latest release wheel from this public repository, then use the
+          library API or the <code>pytest-gen</code> CLI.
+        </p>
+        <div class="commands">
+          <pre class="command"><code><span class="cmt"># Install (Linux/macOS): downloads the latest release wheel</span>
+curl -fsSL https://raw.githubusercontent.com/keepdevops/GeneraTestum/main/install.sh | bash
+
+<span class="cmt"># Or see INSTALL.md / Releases for Windows and manual pip install</span>
+
+<span class="cmt"># Library</span>
+python3 -c "from pytest_gen import generate_tests; print('ok')"
+
+<span class="cmt"># CLI commands (entry point: pytest-gen)</span>
+pytest-gen generate my_module.py
+pytest-gen generate src/ --output tests/          <span class="cmt"># directory: .py only</span>
+pytest-gen generate Calculator.java -o tests_java <span class="cmt"># Java: file path</span>
+pytest-gen init-config                            <span class="cmt"># pytest_gen_config.json</span>
+pytest-gen gui --port 5007
+pytest-gen ask "How do I test async functions?"
+pytest-gen suggest src/module.py
+
+<span class="cmt"># AI keys need a value (replace with your secret; never commit it)</span>
+export OPENAI_API_KEY="your-key"</code></pre>
+          <pre class="command"><code><span class="cmt"># Programmatic configuration — options change generated output</span>
+from pytest_gen import generate_tests, GeneratorConfig
+from pytest_gen.config import MockLevel
+config = GeneratorConfig(output_dir="custom_tests/", mock_level=MockLevel.BASIC)
+generate_tests("my_module.py", config=config)</code></pre>
+        </div>
+        <p class="quick-note">
+          Panel GUI packages in <code>requirements.txt</code>: <code>panel</code>, <code>param</code>,
+          <code>bokeh</code>, and <code>pandas</code>. AI packages: <code>openai</code>, <code>anthropic</code>.
+          Java parsing: <code>javalang</code>. Optional dashboard extra: <code>pip install -e ".[dashboard]"</code>
+          (<code>fastapi</code>, <code>uvicorn</code>, <code>psutil</code>). Directory generate mode processes only
+          <code>.py</code> files; pass <code>.java</code> paths one at a time. Panel apps emit Panel-specific tests.
+          Full env-var names are in the repository README.
+        </p>
+        <div class="hero-actions" style="margin-top: 1.5rem;">
+          <a class="btn btn-primary" href="https://github.com/keepdevops/GeneraTestum/releases">Download releases</a>
+          <a class="btn btn-outline" href="https://github.com/keepdevops/GeneraTestum/blob/main/INSTALL.md">Install guide</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="footer-brand" href="#top">
+            <span class="brand-mark" aria-hidden="true">GT</span>
+            GeneraTestum
+          </a>
+          <p>
+            Test scaffold generation for Python and Java. Owned by Bret Kuhne, Coficube LLC.
+          </p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="https://github.com/keepdevops/GeneraTestum">GitHub repo</a></li>
+          <li><a href="https://github.com/keepdevops/GeneraTestum/releases">Releases</a></li>
+          <li><a href="https://github.com/keepdevops/GeneraTestum/blob/main/LICENSE">Apache-2.0</a></li>
+        </ul>
+      </div>
+      <p class="legal">© 2026 Bret Kuhne, Coficube LLC. Part of the Coficube ecosystem.</p>
+    </div>
+  </footer>
+</body>
+</html>
